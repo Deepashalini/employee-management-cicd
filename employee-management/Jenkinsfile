@@ -5,9 +5,7 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                git branch: 'develop',
-                    credentialsId: 'github-credentials',
-                    url: 'https://github.com/Deepashalini/employee-management-ci-cd.git'
+                  checkout scm
             }
         }
 
