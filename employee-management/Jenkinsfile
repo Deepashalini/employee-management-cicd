@@ -11,19 +11,25 @@ pipeline {
 
         stage('Maven Clean Test') {
             steps {
-                bat 'mvn clean test'
+                   dir('employee-management') {
+                        bat 'mvn clean test'
+                   }
             }
         }
 
         stage('Maven Package') {
             steps {
-                bat 'mvn package -DskipTests'
+                   dir('employee-management') {
+                        bat 'mvn package -DskipTests'
+                   }
             }
         }
 
         stage('Docker Build') {
             steps {
-                bat 'docker build -t employee-management:latest .'
+                   dir('employee-management') {
+                        bat 'docker build -t employee-management:latest .'
+                   }
             }
         }
 
